@@ -103,8 +103,8 @@ def parse_packet(
         raw = raw[:-1]
 
     fields = raw.split(",")
-    if len(fields) < 24:
-        return None
+    # if len(fields) < 24:
+    #    return None
 
     (
         team_id,
@@ -123,8 +123,8 @@ def parse_packet(
         vz,
         max_alt,
         state,
-        hora,
-        data_,
+        # hora,
+        # data_,
         alt,
         lat,
         lon,
@@ -150,8 +150,8 @@ def parse_packet(
         "vz": vz,
         "maxAltitude": max_alt,
         "state": state,
-        "hora": hora,
-        "data": data_,
+        # "hora": hora,
+        # "data": data_,
         "alt": alt,
         "lat": lat,
         "lon": lon,
@@ -276,9 +276,11 @@ class Receiver:
             socketio_instance: Emite eventos WebSocket (modo Flask).
             interval: Segundos entre leituras.
         """
+
         with open(data_out_path, "w") as f:
             f.write(f"{CSV_HEADER}\n")
 
+        self.logger.info(f"openning {data_out_path}")
         self.logger.info(f"captura iniciada -> {data_out_path}")
 
         while True:
@@ -293,6 +295,7 @@ class Receiver:
                 # Parse
                 result = parse_packet(response)
                 if result is None:
+                    self.logger.warning('nenhum dado recebido')
                     time.sleep(interval)
                     continue
                 team_id, fields = result
@@ -326,6 +329,8 @@ class Receiver:
             except Exception as exc:
                 self.logger.error(f"erro no loop de captura: {exc}")
                 time.sleep(interval)
+
+
 
     def send_mission_id_table(self, socketio_instance: SocketIO) -> bool:
         event_name: str = "id_table"
