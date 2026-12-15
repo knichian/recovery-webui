@@ -50,7 +50,7 @@ export default function Maps({ missionCoords }: MapsProps) {
     const lastCoords = missionCoords[missionCoords.length - 1];
     const { latitude: missionLat, longitude: missionLong } = lastCoords;
 
-    if(!Number.isNan(latitude) && !Number.isNan(longitude)) {
+    if (!Number.isNaN(missionLat) && !Number.isNaN(missionLong)) {
       cardContent = (
         <MapContainer
           center={[missionLat, missionLong]}
@@ -91,7 +91,6 @@ export default function Maps({ missionCoords }: MapsProps) {
         </MapContainer>
       );
     }
-
   }
 
   return <Wrapper title="Coordenadas">{cardContent}</Wrapper>;
